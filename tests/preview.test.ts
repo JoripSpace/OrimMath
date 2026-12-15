@@ -19,6 +19,7 @@ test('체험판 접수, 조회 권한, 중복 예약 방지 및 자정 초기화
  assert.equal(login.status,303)
  cookie=login.headers.get('set-cookie').split(';')[0]
  assert.equal(q('SELECT role FROM admin_accounts').role,'viewer')
+ assert.equal((await call('/api/admin/modules')).status,404)
  if(!stay){
   const {data}=await (await call('/api/cms/v1/forms/consultation')).json()
   const r=await call('/api/cms/v1/forms/consultation/submissions',{version:data.version,consent:true,values:Object.fromEntries(data.fields.map(f=>[f.key,f.options[0]]))})
