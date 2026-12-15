@@ -14,6 +14,44 @@ function menu(open){
 $('#menu').onclick=()=>menu(!$('#links').classList.contains('show'))
 $('#links').onclick=()=>menu(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+const track=$('#banners'),slides=[...track.children]
+const calm=matchMedia('(prefers-reduced-motion: reduce)')
+let current=1
+function centerOf(i){return slides[i].offsetLeft-(track.clientWidth-slides[i].offsetWidth)/2}
+function show(i,smooth=true){
+ current=(i+slides.length)%slides.length
+ track.scrollTo({left:centerOf(current),behavior:smooth&&!calm.matches?'smooth':'auto'})
+}
+function nearest(){
+ const pos=track.scrollLeft
+ return slides.reduce((best,_,i)=>Math.abs(centerOf(i)-pos)<Math.abs(centerOf(best)-pos)?i:best,0)
+}
+track.addEventListener('scroll',()=>{
+ current=nearest()
+ const label=(current+1)+' / '+slides.length
+ if($('.count').textContent!==label)$('.count').textContent=label
+},{passive:true})
+$('.prev').onclick=()=>show(current-1)
+$('.next').onclick=()=>show(current+1)
+addEventListener('resize',()=>show(current,false))
+show(1,false)
+function chips(list){
+ const box=$('#people .chips'),cards=[...list.children]
+ const names=[...new Set(cards.map(card=>card.querySelector('small').textContent).filter(Boolean))]
+ box.replaceChildren()
+ box.hidden=names.length<2
+ ;['전체',...names].forEach((name,index)=>{
+  const btn=node('button',name)
+  btn.type='button'
+  btn.setAttribute('aria-pressed',index===0)
+  btn.onclick=()=>{
+   box.querySelectorAll('button').forEach(other=>other.setAttribute('aria-pressed',other===btn))
+   cards.forEach(card=>{card.hidden=index>0&&card.querySelector('small').textContent!==name})
+   list.scrollLeft=0
+  }
+  box.append(btn)
+ })
+}
 const api='/api/cms/v1/'
 async function load(key){
  const res=await fetch(api+(key==='consultation'?'forms/consultation':'boards/'+key+'/posts?pageSize=24'))
@@ -42,6 +80,7 @@ for(const list of document.querySelectorAll('[data-board]')){
    if(fold)box.append(contents)
    list.append(box)
   })
+  if(key==='people')chips(list)
  }).catch(()=>{list.parentElement.hidden=true})
 }
 
