@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "slug": "orim-math",
+  "name": "오름수학",
+  "version": "1.0.0",
+  "description": "진단부터 오답 설명까지, 내 풀이를 말로 설명하는 수학 수업",
+  "category": "education",
+  "source_root": ".",
+  "default_ref": "main",
+  "manifest_path": "joripspace-template.json"
+}
