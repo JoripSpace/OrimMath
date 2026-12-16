@@ -1,9 +1,10 @@
 {
   "schema_version": 1,
+  "template_id": "template_a3d653875035d550806fb877",
   "slug": "orim-math",
   "name": "오름수학",
   "version": "1.0.0",
-  "description": "진단부터 오답 설명까지, 내 풀이를 말로 설명하는 수학 수업",
+  "description": "학년별 교육 과정, 강사진, 시간표·수강료, 수강 후기와 레벨 진단 상담 신청을 갖춘 학원 홈페이지 템플릿입니다.",
   "category": "education",
   "source_root": ".",
   "default_ref": "main",
