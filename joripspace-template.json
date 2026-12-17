@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "slug": "orim-math",
-  "name": "오름수학",
-  "version": "1.0.0",
-  "description": "진단부터 오답 설명까지, 내 풀이를 말로 설명하는 수학 수업",
+  "name": "조립수학학원",
+  "version": "1.0.1",
+  "description": "수학학원 홈페이지 템플릿입니다. 학년별 교육 과정과 시간표, 수강료, 강사진을 소개하고 레벨 진단 상담을 받으세요.",
   "category": "education",
   "source_root": ".",
   "default_ref": "main",
