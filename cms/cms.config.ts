@@ -1,7 +1,7 @@
 export const cmsConfig = {
   id: 'orim-math',
-  name: 'ORIM · JoripCMS',
-  adminTitle: 'ORIM · JoripCMS',
+  name: 'JORIP MATH · JoripCMS',
+  adminTitle: 'JORIP MATH · JoripCMS',
   adminDescription: '홈페이지 운영 및 콘텐츠 관리',
   adminBaseUrl: 'https://orim-math.joripspace.run/admin',
   emailDomain: 'orim-math.joripspace.run',
