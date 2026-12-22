@@ -3,7 +3,7 @@
   "template_id": "template_a3d653875035d550806fb877",
   "slug": "orim-math",
   "name": "조립수학학원",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "수학학원 홈페이지 템플릿입니다. 학년별 교육 과정과 시간표, 수강료, 강사진을 소개하고 레벨 진단 상담을 받으세요.",
   "category": "education",
   "source_root": ".",
